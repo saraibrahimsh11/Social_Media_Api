@@ -1,0 +1,11 @@
+@Social_Media_HostAddress = http://localhost:5213
+
+GET {{Social_Media_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Social_Media_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
