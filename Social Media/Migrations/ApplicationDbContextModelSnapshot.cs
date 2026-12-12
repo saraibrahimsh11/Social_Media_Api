@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210221339_Add_Models";
+    public override string LastMigrationId => "20261212011330_ChangeDateOfBirthToDateOnly";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -178,8 +178,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
 
-                b.Property<DateTime>("DateOfBirth")
-                    .HasColumnType("datetime2");
+                b.Property<DateOnly>("DateOfBirth")
+                    .HasColumnType("date");
 
                 b.Property<string>("Email")
                     .HasMaxLength(256)

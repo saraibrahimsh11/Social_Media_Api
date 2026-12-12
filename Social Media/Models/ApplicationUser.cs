@@ -8,7 +8,7 @@ namespace Social_Media.Models
         public string? Bio { get; set; }
         public string? ProfileImageUrl { get; set; }
         public Gender Gender { get; set; }
-        public DateTime DateOfBirth { get; set; }
+        public DateOnly DateOfBirth { get; set; }
         public bool IsPrivate { get; set; } = false; // by default account is Public
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
