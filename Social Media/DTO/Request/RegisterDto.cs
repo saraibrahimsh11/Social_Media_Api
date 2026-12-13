@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Social_Media.DTO
+namespace Social_Media.DTO.Request
 {
     public class RegisterDto
     {
