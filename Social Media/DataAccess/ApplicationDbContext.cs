@@ -17,6 +17,7 @@ namespace Social_Media.DataAccess
         public DbSet<Post> Posts { get; set; }
         public DbSet<Story> Stories { get; set; }
         public DbSet<StoryView> StoryViews { get; set; }
+        public DbSet<ApplicationUserOtp> ApplicationUserOtps { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

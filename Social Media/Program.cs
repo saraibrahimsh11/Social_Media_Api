@@ -1,11 +1,12 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using Social_Media.DataAccess;
 using Social_Media.Services;
 using Social_Media.Settings;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
+using Social_Media.Utilities.DbSeeding;
 using System.Text;
 
 namespace Social_Media
@@ -52,7 +53,12 @@ namespace Social_Media
             });
             builder.Services.AddControllers();
             builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+
+
+            builder.Services.AddScoped<IDbInitializer, DbInitializer>();
+            builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IEmailService, EmailService>();
+            builder.Services.AddScoped<IRepository<ApplicationUserOtp>, Repository<ApplicationUserOtp>>();
 
             builder.Services.AddOpenApi();
 
