@@ -1,13 +1,13 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using Social_Media.DataAccess;
 using Social_Media.Services;
 using Social_Media.Settings;
-using Social_Media.Utilities.DbSeeding;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Social_Media.Utilities.DbSeeding;
 
 namespace Social_Media
 {
@@ -52,17 +52,19 @@ namespace Social_Media
                 };
             });
             builder.Services.AddControllers();
-            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
-
-
+            builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             builder.Services.AddScoped<IDbInitializer, DbInitializer>();
-            builder.Services.AddScoped<ITokenService, TokenService>();
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
             builder.Services.AddScoped<IEmailService, EmailService>();
-            builder.Services.AddScoped<IRepository<ApplicationUserOtp>, Repository<ApplicationUserOtp>>();
 
             builder.Services.AddOpenApi();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                scope.ServiceProvider.GetRequiredService<IDbInitializer>().InitializeAsync().GetAwaiter().GetResult();
+            }
 
             if (app.Environment.IsDevelopment())
             {
