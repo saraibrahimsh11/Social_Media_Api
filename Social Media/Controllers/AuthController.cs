@@ -103,8 +103,9 @@ namespace Social_Media.Controllers
             if (!await _userManager.IsEmailConfirmedAsync(user))
                 return Unauthorized("Please confirm your email first");
 
-            var token = _tokenService.CreateToken(user);
-            return Ok(new { token });
+            var roles = await _userManager.GetRolesAsync(user);
+
+            var token = _tokenService.CreateToken(user, roles); return Ok(new { token });
 
         }
 

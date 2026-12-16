@@ -13,7 +13,7 @@ namespace Social_Media.Services
 
         public TokenService(IOptions<JwtSettings> options) => _jwt = options.Value;
 
-        public string CreateToken(ApplicationUser user)
+        public string CreateToken(ApplicationUser user, IEnumerable<string> roles)
         {
             var claims = new[]
             {
